@@ -46,6 +46,12 @@ namespace AppSettings
     extern ColorSetting GroundAlbedo;
     extern ScenesSetting CurrentScene;
     extern BoolSetting RenderLights;
+    extern FloatSetting BoxTestWidth;
+    extern FloatSetting BoxTestHeight;
+    extern FloatSetting BoxTestDepth;
+    extern FloatSetting BoxTestFloorWidth;
+    extern FloatSetting BoxTestFloorHeight;
+    extern FloatSetting BoxTestFloorDepth;
     extern IntSetting MaxLightClamp;
     extern BoolSetting ClampRoughness;
     extern BoolSetting AvoidCausticPaths;

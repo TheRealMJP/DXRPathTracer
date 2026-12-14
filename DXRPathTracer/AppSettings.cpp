@@ -39,6 +39,12 @@ namespace AppSettings
     ColorSetting GroundAlbedo;
     ScenesSetting CurrentScene;
     BoolSetting RenderLights;
+    FloatSetting BoxTestWidth;
+    FloatSetting BoxTestHeight;
+    FloatSetting BoxTestDepth;
+    FloatSetting BoxTestFloorWidth;
+    FloatSetting BoxTestFloorHeight;
+    FloatSetting BoxTestFloorDepth;
     IntSetting MaxLightClamp;
     BoolSetting ClampRoughness;
     BoolSetting AvoidCausticPaths;
@@ -114,6 +120,24 @@ namespace AppSettings
 
         RenderLights.Initialize("RenderLights", "Scene", "Render Lights", "Enable or disable spot light rendering", true);
         Settings.AddSetting(&RenderLights);
+
+        BoxTestWidth.Initialize("BoxTestWidth", "Scene", "Box Test Width", "", 2.0000f, 0.0000f, 5.0000f, 0.0100f, ConversionMode::None, 1.0000f);
+        Settings.AddSetting(&BoxTestWidth);
+
+        BoxTestHeight.Initialize("BoxTestHeight", "Scene", "Box Test Height", "", 2.0000f, 0.0000f, 5.0000f, 0.0100f, ConversionMode::None, 1.0000f);
+        Settings.AddSetting(&BoxTestHeight);
+
+        BoxTestDepth.Initialize("BoxTestDepth", "Scene", "Box Test Depth", "", 2.0000f, 0.0000f, 5.0000f, 0.0100f, ConversionMode::None, 1.0000f);
+        Settings.AddSetting(&BoxTestDepth);
+
+        BoxTestFloorWidth.Initialize("BoxTestFloorWidth", "Scene", "Box Test Floor Width", "", 10.0000f, 0.0000f, 25.0000f, 0.0100f, ConversionMode::None, 1.0000f);
+        Settings.AddSetting(&BoxTestFloorWidth);
+
+        BoxTestFloorHeight.Initialize("BoxTestFloorHeight", "Scene", "Box Test Floor Height", "", 0.2500f, 0.0000f, 1.0000f, 0.0010f, ConversionMode::None, 1.0000f);
+        Settings.AddSetting(&BoxTestFloorHeight);
+
+        BoxTestFloorDepth.Initialize("BoxTestFloorDepth", "Scene", "Box Test Floor Depth", "", 10.0000f, 0.0000f, 25.0000f, 0.0100f, ConversionMode::None, 1.0000f);
+        Settings.AddSetting(&BoxTestFloorDepth);
 
         MaxLightClamp.Initialize("MaxLightClamp", "Rendering", "Max Lights", "Limits the number of lights in the scene", 32, 0, 32);
         Settings.AddSetting(&MaxLightClamp);

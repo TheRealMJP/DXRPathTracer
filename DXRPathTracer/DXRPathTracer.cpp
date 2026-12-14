@@ -141,7 +141,7 @@ static Material materialPresets[int32_t(MaterialPreset::NumPresets)];
 
 static bool SceneIsEditable(Scenes scene)
 {
-    return scene == Scenes::Knob || scene == Scenes::Dragon || scene == Scenes::Cube;
+    return scene == Scenes::Knob || scene == Scenes::Dragon || scene == Scenes::Cube || scene == Scenes::BoxTest;
 }
 
 static const uint64_t NumConeSides = 16;
@@ -402,11 +402,17 @@ void DXRPathTracer::InitializeScene()
     const SceneParameters& currSceneParams = SceneParams[currSceneIdx];
 
     // Load the scene (if necessary)
-    if(sceneModels[currSceneIdx].NumMeshes() == 0)
+    if(sceneModels[currSceneIdx].NumMeshes() == 0 || currSceneIdx == uint64_t(Scenes::BoxTest))
     {
         if(currSceneIdx == uint64_t(Scenes::BoxTest) || currSceneParams.Path == nullptr)
         {
-            sceneModels[currSceneIdx].GenerateBoxTestScene({});
+            sceneModels[currSceneIdx].Shutdown();
+            BoxTestSceneInit init =
+            {
+                .BottomBoxDimensions = { AppSettings::BoxTestFloorWidth, AppSettings::BoxTestFloorHeight, AppSettings::BoxTestFloorDepth },
+                .TopBoxDimensions = { AppSettings::BoxTestWidth, AppSettings::BoxTestHeight, AppSettings::BoxTestDepth },
+            };
+            sceneModels[currSceneIdx].GenerateBoxTestScene(init);
         }
         else
         {
@@ -636,7 +642,10 @@ void DXRPathTracer::Update(const Timer& timer)
         stablePowerState = AppSettings::StablePowerState;
     }
 
-    if(AppSettings::CurrentScene.Changed() && currentModel != &sceneModels[uint64_t(AppSettings::CurrentScene)])
+    const bool boxSizeChanged = AppSettings::BoxTestWidth.Changed() || AppSettings::BoxTestHeight.Changed() || AppSettings::BoxTestDepth.Changed() ||
+                                AppSettings::BoxTestFloorWidth.Changed() || AppSettings::BoxTestFloorHeight.Changed() || AppSettings::BoxTestFloorDepth.Changed();
+
+    if((AppSettings::CurrentScene.Changed() && currentModel != &sceneModels[uint64_t(AppSettings::CurrentScene)]) || (AppSettings::CurrentScene == Scenes::BoxTest && boxSizeChanged))
     {
         currentModel = &sceneModels[uint64_t(AppSettings::CurrentScene)];
         DestroyPSOs();
@@ -736,7 +745,7 @@ void DXRPathTracer::Update(const Timer& timer)
                 material.Metallic = whiteTexture.SRV;
                 material.Roughness = whiteTexture.SRV;
             }
-            else if(SceneIsEditable(AppSettings::CurrentScene) && i == 1)
+            else if(SceneIsEditable(AppSettings::CurrentScene) && (i == 1 || AppSettings::CurrentScene == Scenes::BoxTest))
             {
                 material = editedMaterial;
             }

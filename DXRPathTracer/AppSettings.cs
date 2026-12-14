@@ -86,6 +86,42 @@ public class Settings
 
         [HelpText("Enable or disable spot light rendering")]
         bool RenderLights = true;
+
+        [MinValue(0.0f)]
+        [MaxValue(5.0f)]
+        [StepSize(0.01f)]
+        [UseAsShaderConstant(false)]
+        float BoxTestWidth = 2.0f;
+
+        [MinValue(0.0f)]
+        [MaxValue(5.0f)]
+        [StepSize(0.01f)]
+        [UseAsShaderConstant(false)]
+        float BoxTestHeight = 2.0f;
+
+        [MinValue(0.0f)]
+        [MaxValue(5.0f)]
+        [StepSize(0.01f)]
+        [UseAsShaderConstant(false)]
+        float BoxTestDepth = 2.0f;
+
+        [MinValue(0.0f)]
+        [MaxValue(25.0f)]
+        [StepSize(0.01f)]
+        [UseAsShaderConstant(false)]
+        float BoxTestFloorWidth = 10.0f;
+
+        [MinValue(0.0f)]
+        [MaxValue(1.0f)]
+        [StepSize(0.001f)]
+        [UseAsShaderConstant(false)]
+        float BoxTestFloorHeight = 0.25f;
+
+        [MinValue(0.0f)]
+        [MaxValue(25.0f)]
+        [StepSize(0.01f)]
+        [UseAsShaderConstant(false)]
+        float BoxTestFloorDepth = 10.0f;
     }
 
     const uint ClusterTileSize = 16;
